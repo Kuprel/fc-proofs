@@ -1,0 +1,228 @@
+version: "v0.4"
+
+project:
+  name: "Point sets in the plane with no four points on a line and at most C n^(5/6) (log n)^3 points in general position (Balogh and Solymosi, Erdős problem 589)"
+  description: >-
+    Let g(n) be the largest number such that every set of n points in the plane with no four points on
+    a line contains g(n) points with no three on a line. Erdős asked for the order of g(n) (problem 589
+    on erdosproblems.com). This project proves in Lean 4 the upper bound of Balogh and Solymosi (2018),
+    g(n) ≤ n^(5/6 + o(1)), in the following form: there is a constant C such that for every n ≥ 2 there
+    are n points in the plane, no four on a line, for which every subset without three points on a line
+    has at most C n^(5/6) (log n)^3 points. The two statements about upper bounds that Google DeepMind's
+    formal-conjectures repository marks as solved, g(n) = O(n^(5/6 + ε)) for every ε > 0 and
+    g(n) = o(n), follow. The proof takes a random subset of a three-dimensional integer grid, removes a
+    point from every four points on a line, and projects the rest to the plane. That every subset
+    without three points on a line is small follows from the hypergraph container method: every large
+    set of grid points contains many collinear triples, so all sets of grid points without three on a
+    line lie in few small sets. The container lemma for collinear triples is proved in the project. The
+    result concerns the independence number of 3-uniform hypergraphs of collinear triples and is
+    addressed to researchers in discrete geometry and extremal combinatorics. The lower bound of Füredi,
+    of order sqrt(n log n), is not proved here, and the order of g(n) is open.
+  authors:
+    - "Brett Kuprel"
+  responsible_maintainers:
+    - "Brett Kuprel"
+  license: "Apache-2.0"
+
+sources:
+  - title: "On the number of points in general position in the plane"
+    authors:
+      - "József Balogh"
+      - "József Solymosi"
+    id: "arXiv:1704.05089"
+    type: "paper"
+    location: "Discrete Analysis 2018:16, 20 pp., doi:10.19086/da.4438; Theorem 2.1, proved in Section 5 with Claim 4.1 and Lemma 4.2"
+    relationship: "formalizes"
+    author_endorsement: "not-contacted"
+    note: >-
+      Source of the theorem and of the strategy of the proof. Sections 1, 2.1, 3 and 5 and the parts of
+      Section 4 on collinear triples and quadruples were read in version 2 of the arXiv paper. The Lean
+      proof follows Section 5: grid [m]^3, many collinear triples in large sets, repeated use of
+      containers, random subset, projection. It differs in these points. (1) The paper applies the
+      container theorem of Saxton and Thomason. The Lean proof proves a container step for symmetric
+      ternary relations directly; one step reduces the number of triples by the factor 63/64, and it is
+      repeated about log m times. The paper reduces the number by a power of m in each step and needs a
+      number of steps that depends only on ε. (2) For the lower bound on the number of collinear triples
+      the paper uses lines whose direction has a prime first coordinate. The Lean proof uses all
+      directions with positive coordinates up to a bound of which the first two are coprime, and its
+      bound has no logarithmic factor. (3) The paper states the exponent 5/6 + o(1). The Lean proof keeps
+      track of the logarithms and gives the bound C n^(5/6) (log n)^3 for every n ≥ 2, with an explicit
+      but large constant that the statement does not name. (4) The projection to the plane is an explicit
+      linear map instead of a generic one. The other theorems of the paper, on ε-nets, coverings and cell
+      arrangements, are not treated.
+  - title: "Maximal independent subsets in Steiner systems and in planar sets"
+    authors:
+      - "Zoltán Füredi"
+    id: "doi:10.1137/0404019"
+    type: "paper"
+    location: "SIAM J. Discrete Math. 4 (1991), 196-199"
+    relationship: "independently-proves"
+    author_endorsement: "not-contacted"
+    note: >-
+      Proves that g(n) = o(n) with the density Hales-Jewett theorem, and that g(n) is at least of order
+      sqrt(n log n). The Lean proof of g(n) = o(n) does not use the density Hales-Jewett theorem; it
+      deduces the statement from the bound of Balogh and Solymosi. The lower bound is not proved here. The
+      paper was not read; this description is taken from the paper of Balogh and Solymosi.
+  - title: "Hypergraph containers"
+    authors:
+      - "David Saxton"
+      - "Andrew Thomason"
+    id: "doi:10.1007/s00222-014-0562-8"
+    type: "paper"
+    location: "Invent. Math. 201 (2015), 925-992"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: >-
+      One of the two origins of the hypergraph container method. Balogh and Solymosi use Corollary 3.6 of
+      this paper. The general theorem is not proved here. The paper was not read for this project.
+  - title: "Independent sets in hypergraphs"
+    authors:
+      - "József Balogh"
+      - "Robert Morris"
+      - "Wojciech Samotij"
+    id: "doi:10.1090/S0894-0347-2014-00816-X"
+    type: "paper"
+    location: "J. Amer. Math. Soc. 28 (2015), 669-709"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: >-
+      The other origin of the hypergraph container method. The general theorem is not proved here. The
+      paper was not read for this project.
+  - title: "Erdős Problem 589"
+    contributors:
+      - name: "Paul Erdős"
+        role: "problem proposer"
+    id: "https://www.erdosproblems.com/589"
+    type: "other"
+    relationship: "background"
+    author_endorsement: "n/a"
+    note: >-
+      The problem asks to estimate g(n). The page (accessed 2026-12-25) gives the upper bound
+      n^(5/6 + o(1)) of Balogh and Solymosi. It prints the lower bound of Füredi as n^(1/2) log n; Balogh
+      and Solymosi and the formal-conjectures file give sqrt(n log n), which is the form used in this
+      metadata. The order of g(n) is not determined here.
+
+related_formalizations:
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/15bd5c6c7ce128f62e04c2862108ca4358e4c0e3/FormalConjectures/ErdosProblems/589.lean"
+    relationship: "builds-on"
+    note: >-
+      Challenge.lean copies the definition g and the statements erdos_589.variants.balogh_solymosi and
+      erdos_589.variants.sublinear from this file, where they are marked solved and left without a proof,
+      and the definition NonCollinearFor and the notation ℝ² from
+      FormalConjecturesForMathlib/Geometry/2d.lean of the same repository.
+  - id: "PALOMAR-2026-12-22-000069"
+    relationship: "independent"
+    note: >-
+      Registered proof of Füredi's lower bound sqrt(n log n) = O(g(n)) for the same function g, copied from
+      the same formal-conjectures file. That bound is not proved here. The registry record was read; the
+      code was neither read nor built. No code is shared.
+  - id: "PALOMAR-2026-12-10-000038"
+    relationship: "independent"
+    note: >-
+      Registered container lemma for general hypergraphs, after Campos and Cheng (arXiv:2612.07914). It
+      covers hypergraphs whose edges have at most r elements. The present project proves only a step for
+      symmetric ternary relations and does not use that lemma. The registry record was read; the code was
+      neither read nor built. No code is shared.
+
+classification:
+  arxiv:
+    - "math.CO"
+    - "math.MG"
+  msc2020:
+    - "52C10"
+    - "52C35"
+    - "05C65"
+    - "05D40"
+
+status:
+  scope: >-
+    Three theorems are compared. exists_point_set: there is a real number C > 0 such that for every
+    natural number n ≥ 2 there is a set S of exactly n points in the Euclidean plane, no four on a line,
+    such that every subset of S without three points on a line has at most C n^(5/6) (log n)^3 points; log
+    is the natural logarithm. erdos_589.variants.balogh_solymosi: for every real ε > 0,
+    g(n) = O(n^(5/6 + ε)) as n tends to infinity, where the constant may depend on ε.
+    erdos_589.variants.sublinear: g(n) = o(n). Here g(n) is the largest m ≤ n such that every set of n
+    points in the plane without four on a line has a subset of m points without three on a line. The
+    constant found in the proof of exists_point_set is 6144000000000000, about 6 * 10^15; with it the
+    bound is smaller than n only for n above about 10^140, so the theorem is an asymptotic one. Not
+    proved: any lower bound for g(n); a value for C in the statement; the optimality of the exponent
+    5/6 or of the power of the logarithm; the general hypergraph container theorem; the other results of
+    Balogh and Solymosi.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+    - "propext"
+    - "Classical.choice"
+    - "Quot.sound"
+  main_results:
+    - declaration: "Erdos589.exists_point_set"
+      file: "E589/Main.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "erdos589-general-position/comparator.json"
+    - declaration: "Erdos589.erdos_589.variants.balogh_solymosi"
+      file: "E589/Main.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "erdos589-general-position/comparator.json"
+    - declaration: "Erdos589.erdos_589.variants.sublinear"
+      file: "E589/Main.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "erdos589-general-position/comparator.json"
+  gaps: >-
+    No human has read the Lean code or the statements. The sorry marks in Challenge.lean are the
+    statements to be proved; the count of zero is for the proof.
+
+automation:
+  methods:
+    - method: "agent"
+      models:
+        - "Claude (Anthropic), claude-opus-5-6"
+      framework: "Claude Code"
+      tool_setup: >-
+        Brett Kuprel directed the project and is the human author and maintainer. Claude planned the
+        proof, wrote all the Lean code that is not copied from formal-conjectures, with several agents
+        working on separate files, and wrote this metadata, in December 2026.
+  spend_usd: "not available"
+  notes: "All Lean code and the formal statements that are not copied are AI-written."
+
+fidelity:
+  divergences: >-
+    None in the definitions and statements copied from formal-conjectures; Challenge.lean lists what was
+    left out. Balogh and Solymosi write α(n) for the least size, over all sets S of n points without four
+    on a line, of a largest subset of S in general position; this is the number g(n), because subsets of a
+    set in general position are in general position. Their Theorem 2.1 says α(n) ≤ n^(5/6 + o(1)).
+    exists_point_set is stronger: it has a fixed power of the logarithm in place of n^(o(1)) and holds for
+    every n ≥ 2. That the bound for every ε > 0 is equivalent to n^(5/6 + o(1)) is said in the
+    formal-conjectures docstring and is not proved in Lean.
+
+review:
+  status: "self-assessed"
+  reviewers: []
+  notes: >-
+    Checks by AI only: a build from the sources with warnings as errors, axiom checks, a comparison of
+    the elaborated statements of Challenge.lean and Solution.lean, a kernel replay with con-ron, and a
+    comparison of the copied definitions and statements with the formal-conjectures files. No human review
+    is claimed.
+
+alignment:
+  namespace: "Erdos589"
+  statements:
+    - source: >-
+        There are sets of n points in the plane, no four on a line, in which every subset in general
+        position has at most n^(5/6 + o(1)) points (Balogh and Solymosi 2018, Theorem 2.1), with the bound
+        C n^(5/6) (log n)^3.
+      lean: "Erdos589.exists_point_set"
+      module: "Solution"
+      status: "proved"
+    - source: >-
+        g(n) = O(n^(5/6 + ε)) for every ε > 0 (Balogh and Solymosi 2018, Theorem 2.1, as stated in
+        formal-conjectures).
+      lean: "Erdos589.erdos_589.variants.balogh_solymosi"
+      module: "Solution"
+      status: "proved"
+    - source: "g(n) = o(n) (Füredi 1991, as stated in formal-conjectures)."
+      lean: "Erdos589.erdos_589.variants.sublinear"
+      module: "Solution"
+      status: "proved"

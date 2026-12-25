@@ -1,0 +1,10 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "Erdos589.exists_point_set",
+    "Erdos589.erdos_589.variants.balogh_solymosi",
+    "Erdos589.erdos_589.variants.sublinear"
+  ],
+  "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"]
+}

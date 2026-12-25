@@ -9,6 +9,7 @@ statements, often together with a stronger theorem behind them.
 | --- | --- | --- |
 | [birch-odd-degree](birch-odd-degree) | Forms of odd degree in sufficiently many variables have nontrivial rational zeros, and systems of them have linear spaces of zeros (Birch 1957) | [GreensOpenProblems/98](https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/GreensOpenProblems/98.lean) |
 | [oqp34-two-binary-settings](oqp34-two-binary-settings) | Quantum correlations with two binary settings per party: extreme points are qubit strategies, the set is closed and semialgebraic, and commuting operators give nothing new (Tsirelson 1980, Masanes 2005) | [OpenQuantumProblems/34](https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/OpenQuantumProblems/34.lean) |
+| [erdos589-general-position](erdos589-general-position) | There are `n` points in the plane, no four on a line, for which every subset without three points on a line has at most `C n^(5/6) (log n)^3` points (Balogh and Solymosi 2018) | [ErdosProblems/589](https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/589.lean) |
 
 Every folder is a separate Lean project (Lean 4.38.0-rc2, Mathlib v4.38.0-rc2) with its own README:
 

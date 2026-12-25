@@ -126,6 +126,12 @@ related_formalizations:
     note: >-
       Another Lean formalization of the same paper, with its own definitions; its documentation states
       the same result on synchronous tables.
+  - id: "https://github.com/google-deepmind/formal-papers/blob/00488a32b92070706b4ef57981cb1776e8e31fbf/PaperLib/Analysis/OperatorAlgebraClassification/QuantumCorrelations.lean"
+    relationship: "independent"
+    note: >-
+      Defines the sets C_q, C_qa and C_qc of tables for two parties and proves general facts about them,
+      among them convexity of all three and compactness of C_qa. Its list of declarations was read; it
+      has no result on two binary settings. It was not built here.
 
 classification:
   arxiv:
