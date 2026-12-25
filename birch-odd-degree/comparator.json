@@ -1,0 +1,10 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "Green98.green_98.variants.birch",
+    "Green98.exists_common_zero_subspace",
+    "Green98.exists_diagonal_zero"
+  ],
+  "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"]
+}

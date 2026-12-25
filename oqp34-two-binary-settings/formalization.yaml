@@ -1,0 +1,295 @@
+version: "v0.4"
+
+project:
+  name: "Quantum correlations with two binary settings per party: extreme points are qubit strategies, and the set is semialgebraic"
+  description: >-
+    In a Bell experiment n parties share an entangled state, each party chooses one of two
+    measurements, and each measurement has two outcomes. The joint probabilities of the outcomes form
+    a table. This project proves in Lean 4, for every number of parties, the theorem of Masanes (2005)
+    that every extreme point of the set of quantum tables comes from projective measurements on a pure
+    state with one qubit for each party. It also proves that the closure of this set is the convex
+    hull of the tables of such qubit strategies, that the set of tables of finite-dimensional quantum
+    strategies is already closed in this scenario, and that it is semialgebraic, which is a solved
+    case of Open Quantum Problem 34 stated in Google DeepMind's formal-conjectures repository. Three
+    models of a strategy give the same set of tables in this scenario: projective measurements on a
+    unit vector in a finite-dimensional tensor product, general measurements on a density operator in
+    such a product, and projective measurements with commuting operators on one Hilbert space of any
+    dimension. So the largest quantum value of every Bell inequality in this scenario is attained with
+    one qubit for each party. The proof decomposes each party's space into qubits by Jordan's lemma on two
+    projections, and uses the Tarski-Seidenberg theorem from the Tau Ceti library. The reduction to
+    qubits is used in the study of Bell inequalities and in device-independent cryptography.
+  authors:
+    - "Brett Kuprel"
+  responsible_maintainers:
+    - "Brett Kuprel"
+  license: "Apache-2.0"
+
+sources:
+  - title: "Extremal quantum correlations for N parties with two dichotomic observables per site"
+    authors:
+      - "Lluís Masanes"
+    id: "arXiv:quant-ph/0512100"
+    type: "paper"
+    location: "Theorem 4"
+    relationship: "formalizes"
+    author_endorsement: "not-contacted"
+    note: >-
+      Proves that all extreme points of the set of quantum correlations are attained by measuring
+      N-qubit pure states with projective observables. The paper allows general measurements and
+      density operators, and so does extremePoints_cqGeneral_two_binary_settings; see
+      fidelity.divergences. The Lean proof follows the same idea, a
+      simultaneous decomposition of two projections into blocks of dimension at most two, but was
+      written without translating the paper line by line. The paper's second result, on stochastic
+      local operations, is not formalized.
+  - title: "Quantum generalizations of Bell's inequality"
+    authors:
+      - "Boris S. Cirel'son"
+    id: "doi:10.1007/BF00417500"
+    type: "paper"
+    location: "Lett. Math. Phys. 4, 93-100 (1980)"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: >-
+      The problem page and the formal-conjectures file cite this paper for the case of two parties, and
+      it is cited here on their authority; its text was not checked. Pironio et al. (2009) cite a later
+      paper of Tsirelson (Hadronic Journal Supplement 8, 329, 1993) for the reduction to blocks of
+      dimension two.
+  - title: "Open Quantum Problem 34: Algebraic nature of quantum nonlocality"
+    authors:
+      - "Open Quantum Problems, IQOQI Vienna"
+    id: "https://oqp.iqoqi.oeaw.ac.at/the-geometry-of-quantum-nonlocality/"
+    type: "web discussion"
+    location: "Problem 34"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: >-
+      Asks whether the closed set of quantum correlations is described by finitely many polynomial
+      inequalities in every Bell scenario. The page explains why the answer is positive for two binary
+      settings per party: the extreme points come from qubits, and the theorems of Caratheodory and
+      Tarski-Seidenberg give a semialgebraic description. The Lean proof follows this route.
+  - title: "Quantum Behaviors Are Not Semialgebraic"
+    authors:
+      - "Minbo Gao"
+      - "Zhengfeng Ji"
+      - "Chenghua Liu"
+    id: "arXiv:2609.18865"
+    type: "paper"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: >-
+      Shows that the answer to Problem 34 is negative already for two parties with four binary
+      settings each. It cites Masanes for the semialgebraic description with two binary measurements
+      per party. It is not used in the proof.
+  - title: "Device-independent quantum key distribution secure against collective attacks"
+    authors:
+      - "Stefano Pironio"
+      - "Antonio Acín"
+      - "Nicolas Brunner"
+      - "Nicolas Gisin"
+      - "Serge Massar"
+      - "Valerio Scarani"
+    id: "arXiv:0903.4460"
+    type: "paper"
+    location: "Section 2.4.1, Lemmas 1 and 2; New J. Phys. 11, 045021 (2009)"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: >-
+      An application: the security proof reduces two binary measurements per party to qubits by the same
+      decomposition. It is not used in the Lean proof.
+
+related_formalizations:
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/15bd5c6c7ce128f62e04c2862108ca4358e4c0e3/FormalConjectures/OpenQuantumProblems/34.lean"
+    relationship: "builds-on"
+    note: >-
+      Challenge.lean copies the definitions and the statement oqp_34.variants.two_binary_settings from
+      this file, where the statement is marked solved and left without a proof.
+  - id: "https://github.com/TauCetiProject/TauCeti"
+    relationship: "builds-on"
+    note: >-
+      The Tarski-Seidenberg theorem (images of semialgebraic sets under polynomial maps are
+      semialgebraic) is imported from the tag v4.38.0-rc2 of this library. The definition of
+      semialgebraic set in Challenge.lean does not depend on it.
+  - id: "PALOMAR-2026-12-21-000059"
+    relationship: "independent"
+    note: >-
+      Registered proof of the negative answer to Problem 34 for at least three settings and three
+      outcomes, with the same definitions. Its theorems do not cover two binary settings.
+  - id: "https://github.com/liuchliuch/nonsemialgebraic-quantum-behaviors-lean"
+    relationship: "independent"
+    note: >-
+      Lean formalization of the paper of Gao, Ji and Liu, with its own definitions. According to its
+      documentation it proves that, for two parties with the same number n of binary settings, the sets
+      of synchronous quantum tables are semialgebraic exactly when n is at most 3. The present project
+      treats all tables, for any number of parties with two binary settings each.
+  - id: "https://github.com/google-deepmind/formal-papers-2026/tree/74af66e0efa81b88015ad1a417c9749fe05e2636/arxiv/2609.18865"
+    relationship: "independent"
+    note: >-
+      Another Lean formalization of the same paper, with its own definitions; its documentation states
+      the same result on synchronous tables.
+
+classification:
+  arxiv:
+    - "quant-ph"
+    - "math.OA"
+    - "math.AG"
+  msc2020:
+    - "81P40"
+    - "81P15"
+    - "14P10"
+    - "52A20"
+
+status:
+  scope: >-
+    Eight theorems are compared, each for every number n of parties (n = 0 included) with two settings
+    and two outcomes per party. oqp_34.variants.two_binary_settings: the closure Cqa of the set of
+    tables of finite-dimensional quantum strategies is semialgebraic.
+    cqa_two_binary_settings_eq_convexHull: Cqa is the convex hull of the tables of strategies in which
+    every party has the space C^2. cq_two_binary_settings_eq_cqa: the set Cq of tables of
+    finite-dimensional strategies is closed. extremePoints_two_binary_settings: every extreme point of
+    Cqa is the table of such a qubit strategy. In these four theorems strategies use projective
+    measurements and a unit vector in the tensor product, as in the formal-conjectures file.
+    cqGeneral_two_binary_settings_eq_cq: general measurements (positive operators that sum to the
+    identity) on a density operator in a finite-dimensional tensor product give exactly the set Cq.
+    extremePoints_cqGeneral_two_binary_settings: every extreme point of the set of tables of general
+    measurements on density operators is the table of projective measurements on a unit vector with one
+    qubit for each party. cqc_two_binary_settings_eq_cq: projective measurements on a unit vector in
+    one Hilbert space of any dimension, where operators of different parties commute, give exactly the
+    set Cq. exists_qubit_strategy_forall_le: for every real linear functional f on tables there is a
+    strategy of projective measurements on a unit vector with one qubit for each party whose table has
+    a value of f at least as large as every table of commuting operators. General measurements and
+    density operators are not treated in the commuting-operator model.
+    Nothing is proved for more settings or outcomes. No list of polynomial
+    inequalities is given: semialgebraicity comes from the Tarski-Seidenberg theorem.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+    - "propext"
+    - "Classical.choice"
+    - "Quot.sound"
+  main_results:
+    - declaration: "OpenQuantumProblem34.oqp_34.variants.two_binary_settings"
+      file: "OQP34B/Final.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "oqp34-two-binary-settings/comparator.json"
+    - declaration: "OpenQuantumProblem34.cqa_two_binary_settings_eq_convexHull"
+      file: "OQP34B/Final.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "oqp34-two-binary-settings/comparator.json"
+    - declaration: "OpenQuantumProblem34.cq_two_binary_settings_eq_cqa"
+      file: "OQP34B/Final.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "oqp34-two-binary-settings/comparator.json"
+    - declaration: "OpenQuantumProblem34.extremePoints_two_binary_settings"
+      file: "OQP34B/Final.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "oqp34-two-binary-settings/comparator.json"
+    - declaration: "OpenQuantumProblem34.cqGeneral_two_binary_settings_eq_cq"
+      file: "OQP34B/General.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "oqp34-two-binary-settings/comparator.json"
+    - declaration: "OpenQuantumProblem34.extremePoints_cqGeneral_two_binary_settings"
+      file: "OQP34B/Final.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "oqp34-two-binary-settings/comparator.json"
+    - declaration: "OpenQuantumProblem34.cqc_two_binary_settings_eq_cq"
+      file: "OQP34B/Commuting.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "oqp34-two-binary-settings/comparator.json"
+    - declaration: "OpenQuantumProblem34.exists_qubit_strategy_forall_le"
+      file: "OQP34B/Commuting.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "oqp34-two-binary-settings/comparator.json"
+  gaps: >-
+    No human has read the Lean code or the statements. The sorry marks in Challenge.lean are the
+    statements to be proved; the count of zero is for the proof.
+
+automation:
+  methods:
+    - method: "agent"
+      models:
+        - "Claude (Anthropic), claude-opus-5-6"
+      framework: "Claude Code"
+      tool_setup: >-
+        Brett Kuprel directed the project and is the human author and maintainer. Claude chose the
+        problem from the formal-conjectures list, planned the proof, wrote all the Lean code with
+        several agents working on separate files, and wrote this metadata, in December 2026.
+  spend_usd: "not available"
+  notes: "All Lean code and the formal statements that are not copied are AI-written."
+
+fidelity:
+  divergences: >-
+    None in the statement copied from formal-conjectures; Challenge.lean lists what was left out.
+    The definitions IsGeneralMeasurement and CqGeneral and the other seven theorems are not in that file.
+    Masanes states his theorem for the convex set of quantum correlations with general measurements
+    and density operators, without taking a closure and without stating a dimension for the local
+    spaces. extremePoints_cqGeneral_two_binary_settings states it for this set, with a
+    finite-dimensional space for each party. The formal set Cqa is the closure
+    of the tables of projective measurements on unit vectors in finite dimension;
+    cqGeneral_two_binary_settings_eq_cq and cq_two_binary_settings_eq_cqa prove that the two sets agree.
+
+review:
+  status: "self-assessed"
+  reviewers: []
+  notes: >-
+    Checks by AI only: builds with warnings as errors, axiom checks, a kernel replay with con-ron, a
+    comparison of the copied definitions and statement with the formal-conjectures file, and a check
+    of the definitions, the statements and the sources by separate AI agents. The last statement,
+    exists_qubit_strategy_forall_le, was added after that check. No human review is claimed.
+
+alignment:
+  namespace: "OpenQuantumProblem34"
+  statements:
+    - source: >-
+        For any number of parties with two binary settings each, the closure of the set of quantum
+        correlations is semialgebraic (solved case of Open Quantum Problem 34).
+      lean: "OpenQuantumProblem34.oqp_34.variants.two_binary_settings"
+      module: "Solution"
+      status: "proved"
+    - source: "The closure of the set of quantum correlations is the convex hull of the qubit tables."
+      lean: "OpenQuantumProblem34.cqa_two_binary_settings_eq_convexHull"
+      module: "Solution"
+      status: "proved"
+    - source: "The set of quantum correlations of finite-dimensional strategies is closed."
+      lean: "OpenQuantumProblem34.cq_two_binary_settings_eq_cqa"
+      module: "Solution"
+      status: "proved"
+    - source: >-
+        All extreme points are attained by measuring N-qubit pure states with projective observables
+        (Masanes 2005).
+      lean: "OpenQuantumProblem34.extremePoints_two_binary_settings"
+      module: "Solution"
+      status: "proved"
+    - source: >-
+        General measurements on density operators give the same correlations as projective measurements
+        on pure states.
+      lean: "OpenQuantumProblem34.cqGeneral_two_binary_settings_eq_cq"
+      module: "Solution"
+      status: "proved"
+    - source: >-
+        All extreme points of the set of quantum correlations of general measurements and density
+        operators are attained by measuring N-qubit pure states with projective observables
+        (Masanes 2005, Theorem 4).
+      lean: "OpenQuantumProblem34.extremePoints_cqGeneral_two_binary_settings"
+      module: "Solution"
+      status: "proved"
+    - source: >-
+        Commuting measurements on one Hilbert space give the same correlations as finite-dimensional
+        tensor products.
+      lean: "OpenQuantumProblem34.cqc_two_binary_settings_eq_cq"
+      module: "Solution"
+      status: "proved"
+    - source: >-
+        The largest value of every linear Bell expression over quantum correlations is attained by
+        measuring an N-qubit pure state with projective observables (a consequence of Theorem 4 of
+        Masanes 2005).
+      lean: "OpenQuantumProblem34.exists_qubit_strategy_forall_le"
+      module: "Solution"
+      status: "proved"

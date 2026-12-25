@@ -1,0 +1,248 @@
+version: "v0.4"
+
+project:
+  name: "Birch's theorem: forms of odd degree in sufficiently many variables have nontrivial rational zeros, and systems of them have linear spaces of zeros"
+  description: >-
+    A form is a homogeneous polynomial. This project proves in Lean 4 the theorem of Birch (1957) over
+    the rational numbers: for all d, r and m there is a number N such that any r forms with rational
+    coefficients, of odd degrees at most d, in at least N variables vanish on a common rational linear
+    subspace of dimension m. In particular, for every odd d, every form of degree d with integer
+    coefficients in sufficiently many variables has a nontrivial integer zero; this is a solved variant
+    of Green's Problem 98 as stated in Google DeepMind's formal-conjectures repository. The number of
+    variables does not depend on the coefficients. The theorems assert that such a number exists and
+    give no bound for it. The case of diagonal forms, a_1 t_1^d + ... + a_s t_s^d, is also stated
+    separately; it is proved with exponential sums (a version of the Hardy-Littlewood circle method that
+    compares counts and needs no asymptotic formula) and with p-adic solubility for every prime. The
+    general case follows by Birch's induction on the degree, which finds a subspace on which a form is
+    diagonal. The result belongs to the study of rational points on varieties defined by forms in many
+    variables, a subject of number theory, where it shows that the least sufficient number of variables
+    is finite for every odd degree. Later work on this number includes explicit bounds (Wooley 1998) and
+    bounds polynomial in the number of forms (Lampert, Snowden and Ziegler 2025), which are not proved
+    here.
+  authors:
+    - "Brett Kuprel"
+  responsible_maintainers:
+    - "Brett Kuprel"
+  license: "Apache-2.0"
+
+sources:
+  - title: "Homogeneous forms of odd degree in a large number of variables"
+    authors:
+      - "B. J. Birch"
+    id: "doi:10.1112/S0025579300001145"
+    type: "paper"
+    location: "Mathematika 4 (1957), 102-105"
+    relationship: "formalizes"
+    author_endorsement: "not-contacted"
+    note: >-
+      Source of the theorem. The text of the paper was not available and was not read. Its statement, for
+      systems of forms of odd degrees over a number field and with a linear space of zeros, and the
+      outline of its proof, an induction on the degree that reduces to diagonal forms, are taken from the
+      papers of Wooley and of Lampert and Snowden below and from the Wikipedia article "Birch's theorem".
+      The Lean proof of the reduction was written from this outline. It finds the vectors on whose span a
+      form is diagonal one at a time; according to Lampert and Snowden, Birch finds them all at once. It
+      treats only the field of rational numbers.
+  - title: "Diophantine Equations in Algebraic Number Fields"
+    authors:
+      - "L. G. Peck"
+    id: "doi:10.2307/2372253"
+    type: "paper"
+    location: "Amer. J. Math. 71 (1949), 387-402, Theorem 3"
+    relationship: "independently-proves"
+    author_endorsement: "not-contacted"
+    note: >-
+      Lampert and Snowden cite Theorem 3 of this paper for the diagonal case over number fields, and they
+      report that Birch calls the case known before Peck. The paper was not read. The Lean proof of the
+      diagonal case over the rational numbers was written without it.
+  - title: "Analytic Methods for Diophantine Equations and Diophantine Inequalities"
+    authors:
+      - "H. Davenport"
+    contributors:
+      - name: "T. D. Browning"
+        role: "editor of the second edition"
+    id: "doi:10.1017/CBO9780511542893"
+    type: "book"
+    location: "second edition, Cambridge University Press 2005; pages 45-50 and 63-66 (diagonal equations) and 67-74 (Birch's theorem)"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: >-
+      Textbook account of the circle method for diagonal equations and of Birch's theorem. The book was
+      not read for this project; the page numbers are those of the publisher's table of contents.
+  - title: "An explicit version of Birch's Theorem"
+    authors:
+      - "Trevor D. Wooley"
+    id: "doi:10.4064/aa-85-1-79-96"
+    type: "paper"
+    location: "Acta Arith. 85 (1998), 79-96, Theorem 1"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: >-
+      Gives explicit bounds of tower type for the number of variables, which are not proved here. The
+      introduction and Section 2 were read in the author's copy. They describe Birch's method as an
+      elementary diagonalisation.
+  - title: "Two improvements in Birch's theorem on forms"
+    authors:
+      - "Amichai Lampert"
+      - "Andrew Snowden"
+    id: "arXiv:2406.18498"
+    type: "paper"
+    location: "Section 1, Theorem 1.2"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: >-
+      States Birch's theorem for every field over which diagonal forms of odd degree in many variables
+      have nontrivial zeros, and credits the diagonal case over number fields to Peck. The introduction
+      was read. Its new results are not proved here.
+  - title: "Polynomial Bounds for Birch's Theorem"
+    authors:
+      - "Amichai Lampert"
+      - "Andrew Snowden"
+      - "Tamar Ziegler"
+    id: "arXiv:2512.00697"
+    type: "paper"
+    location: "Section 1, Theorem 1.1"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: >-
+      Proves that, for forms of odd degrees at most d, a number of variables polynomial in the number of
+      forms is enough. The introduction was read. This bound is not proved here.
+  - title: "100 open problems"
+    authors:
+      - "Ben Green"
+    id: "https://people.maths.ox.ac.uk/greenbj/papers/open-problems.pdf"
+    type: "other"
+    location: "Problem 98"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: >-
+      Asks for bounds on the least sufficient number of variables for one form of odd degree d, and
+      credits its existence to Birch. The problem and its comments were read. The question about bounds
+      is not treated here.
+
+related_formalizations:
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/15bd5c6c7ce128f62e04c2862108ca4358e4c0e3/FormalConjectures/GreensOpenProblems/98.lean"
+    relationship: "builds-on"
+    note: >-
+      Challenge.lean copies the definition HasNontrivialZero and the statement green_98.variants.birch
+      from this file, where the statement is marked solved and left without a proof.
+  - id: "PALOMAR-2026-12-04-000070"
+    relationship: "independent"
+    note: >-
+      Registered proof that some quintic form in 27 variables has no nontrivial integer zero. It uses the
+      same definition HasNontrivialZero and deduces a lower bound for the least sufficient number of
+      variables in degree 5 under the hypothesis that Birch's theorem holds in degree 5. That hypothesis
+      is the case d = 5 of green_98.variants.birch. The two projects are not combined here. The
+      statements were read in the copy in the LeanPool/lean-pool repository; nothing was built.
+  - id: "https://github.com/wangyangvictor/cubic-lean-mid"
+    relationship: "independent"
+    note: >-
+      Companion of arXiv:2610.08226. According to its README it proves that a cubic form over the rational
+      numbers in at least ten variables has a nontrivial zero, under five hypotheses taken from the
+      literature. It gives an explicit number of variables for degree 3; the present theorem gives none,
+      has no such hypotheses, and holds for every odd degree. It was not built here. No code is shared.
+  - id: "https://github.com/s6yidiao-cloud/birch-lean"
+    relationship: "independent"
+    note: >-
+      Companion of arXiv:2611.33114. According to its README it proves a smooth Hasse principle and
+      asymptotic formulas for a form of degree d whose singular locus is small compared with the number
+      of variables. That continues a different theorem of Birch, on forms in many variables. It was not
+      built here. No code is shared.
+
+classification:
+  arxiv:
+    - "math.NT"
+  msc2020:
+    - "11D72"
+    - "11E76"
+    - "11P55"
+    - "11L15"
+
+status:
+  scope: >-
+    Three theorems are compared. green_98.variants.birch: for every odd d there is ν such that, for
+    every n > ν, every homogeneous polynomial of degree d in n variables with integer coefficients has a
+    nonzero integer zero. exists_common_zero_subspace: for all natural numbers d, r and m there is N such
+    that, for every n ≥ N, any r homogeneous polynomials in n variables with rational coefficients, whose
+    degrees are odd and at most d and may differ, vanish on a common linear subspace of Q^n of dimension
+    exactly m. exists_diagonal_zero: for every odd d there is s such that for all integers a_1, ..., a_s
+    the equation a_1 t_1^d + ... + a_s t_s^d = 0 has a nonzero integer solution. The zero polynomial and
+    zero coefficients are allowed. Not proved: any bound for ν, N or s, such as the bounds of Wooley or of
+    Lampert, Snowden and Ziegler; the theorem over number fields other than Q; an asymptotic formula for
+    the number of zeros; and Green's question about the size of the least ν.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+    - "propext"
+    - "Classical.choice"
+    - "Quot.sound"
+  main_results:
+    - declaration: "Green98.green_98.variants.birch"
+      file: "Birch/Main.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "birch-odd-degree/comparator.json"
+    - declaration: "Green98.exists_common_zero_subspace"
+      file: "Birch/Main.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "birch-odd-degree/comparator.json"
+    - declaration: "Green98.exists_diagonal_zero"
+      file: "Birch/Main.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "birch-odd-degree/comparator.json"
+  gaps: >-
+    No human has read the Lean code or the statements. The sorry marks in Challenge.lean are the
+    statements to be proved; the count of zero is for the proof.
+
+automation:
+  methods:
+    - method: "agent"
+      models:
+        - "Claude (Anthropic), claude-opus-5-6"
+      framework: "Claude Code"
+      tool_setup: >-
+        Brett Kuprel directed the project and is the human author and maintainer. Claude planned the
+        proof, wrote all the Lean code that is not copied from formal-conjectures, with several agents
+        working on separate files, and wrote this metadata, in December 2026.
+  spend_usd: "not available"
+  notes: "All Lean code and the formal statements that are not copied are AI-written."
+
+fidelity:
+  divergences: >-
+    None in the definition and the statement copied from formal-conjectures; Challenge.lean lists what
+    was left out. Birch states his theorem over number fields, according to the sources named above; here
+    the field is Q. In exists_common_zero_subspace the number N depends on an upper bound d for the
+    degrees instead of the list of degrees; this is equivalent, because there are finitely many lists of r
+    odd degrees up to d. The formal statements were not compared with the text of the 1957 paper.
+
+review:
+  status: "self-assessed"
+  reviewers: []
+  notes: >-
+    Checks by AI only: a build from the sources with warnings as errors, axiom checks, a comparison of
+    the elaborated statements of Challenge.lean and Solution.lean, a kernel replay with con-ron, and a
+    comparison of the copied definition and statement with the formal-conjectures file. No human review
+    is claimed.
+
+alignment:
+  namespace: "Green98"
+  statements:
+    - source: >-
+        For every odd d, every integral form of degree d in sufficiently many variables has a nontrivial
+        integer zero (Birch 1957, one form over Q).
+      lean: "Green98.green_98.variants.birch"
+      module: "Solution"
+      status: "proved"
+    - source: >-
+        Any system of rational forms of odd degrees in sufficiently many variables vanishes on a common
+        rational linear subspace of given dimension (Birch 1957, over Q).
+      lean: "Green98.exists_common_zero_subspace"
+      module: "Solution"
+      status: "proved"
+    - source: >-
+        For every odd d, every diagonal form of degree d with integer coefficients in sufficiently many
+        variables has a nontrivial integer zero (the diagonal case, over Q).
+      lean: "Green98.exists_diagonal_zero"
+      module: "Solution"
+      status: "proved"

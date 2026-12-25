@@ -1,0 +1,15 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "OpenQuantumProblem34.oqp_34.variants.two_binary_settings",
+    "OpenQuantumProblem34.cqa_two_binary_settings_eq_convexHull",
+    "OpenQuantumProblem34.cq_two_binary_settings_eq_cqa",
+    "OpenQuantumProblem34.extremePoints_two_binary_settings",
+    "OpenQuantumProblem34.cqGeneral_two_binary_settings_eq_cq",
+    "OpenQuantumProblem34.extremePoints_cqGeneral_two_binary_settings",
+    "OpenQuantumProblem34.cqc_two_binary_settings_eq_cq",
+    "OpenQuantumProblem34.exists_qubit_strategy_forall_le"
+  ],
+  "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"]
+}
