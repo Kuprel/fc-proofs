@@ -110,6 +110,17 @@ related_formalizations:
       erdos_589.variants.sublinear from this file, where they are marked solved and left without a proof,
       and the definition NonCollinearFor and the notation ℝ² from
       FormalConjecturesForMathlib/Geometry/2d.lean of the same repository.
+  - id: "https://github.com/lefttosolve2/open-math-agents/blob/e820ca5994bcf57344b1b44cd0158272474aa396/proofs/erdos-589.R1.H2.R1.H2.lean"
+    relationship: "independent"
+    note: >-
+      Another Lean proof of the upper bound of Balogh and Solymosi, on the site Left to Solve, credited
+      to amtamaddon. It proves g(n) = O(n^(5/6 + ε)) for every ε > 0, also with containers for collinear
+      triples in a grid, a random subset and a projection to the plane. The file
+      proofs/erdos-589.R1.H1.lean of the same repository derives g(n) = o(n) from it. So the two
+      statements from formal-conjectures are also proved there, for a function g with an equivalent
+      definition. exists_point_set, with the factor (log n)^3 in place of n^ε, is not stated there. The
+      files were found after the present proof was finished. The introduction and the final theorem were
+      read; the code was not built. No code is shared.
   - id: "PALOMAR-2026-12-22-000069"
     relationship: "independent"
     note: >-

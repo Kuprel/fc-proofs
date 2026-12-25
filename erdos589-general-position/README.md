@@ -47,6 +47,9 @@ coprime coordinates.
   Theorem 2.1.
 - Z. Füredi, *Maximal independent subsets in Steiner systems and in planar sets*,
   [SIAM J. Discrete Math. 4 (1991), 196–199](https://doi.org/10.1137/0404019). Not read.
+- Another Lean proof of `g(n) = O(n^(5/6 + ε))` and of `g(n) = o(n)` is in the repository of the site
+  [Left to Solve](https://github.com/lefttosolve2/open-math-agents/blob/e820ca5994bcf57344b1b44cd0158272474aa396/proofs/erdos-589.R1.H2.R1.H2.lean).
+  It was found after this proof was finished, and no code is shared. `exists_point_set` is not stated there.
 - `formalization.yaml` lists background and related Lean projects. Among them is a registered proof of
   Füredi's lower bound `sqrt(n log n) = O(g(n))`, PALOMAR-2026-12-22-000069.
 
