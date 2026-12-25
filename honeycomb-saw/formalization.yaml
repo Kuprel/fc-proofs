@@ -1,0 +1,198 @@
+version: "v0.4"
+
+project:
+  name: "The connective constant of the honeycomb lattice is sqrt(2 + sqrt 2) (Duminil-Copin and Smirnov)"
+  description: >-
+    A self-avoiding walk is a walk on a graph that never visits a vertex twice. If c_n is the number of
+    self-avoiding walks of length n from a fixed vertex, then c_n^(1/n) converges to a number called the
+    connective constant. This project proves in Lean 4 the theorem of Duminil-Copin and Smirnov (2012)
+    that the connective constant of the hexagonal (honeycomb) lattice is sqrt(2 + sqrt 2), as Nienhuis
+    predicted in 1982. The statement is SelfAvoidingWalk.connectiveConstant_hexagonalLattice of Google
+    DeepMind's formal-conjectures repository, with that repository's definitions: the lattice drawn as a
+    brick wall on Z^2, the number of self-avoiding walks as the number of paths of Mathlib's
+    SimpleGraph.Walk, and the connective constant as limUnder of c_n^(1/n). The proof follows the paper. A
+    weighted sum over walks with a phase given by their winding cancels around every vertex. Summed over
+    a trapezoid, this gives an identity between the walks that end on each side, and this identity shows
+    that walks are not summable at the critical weight 1/sqrt(2 + sqrt 2). Below it, the decomposition of
+    Hammersley and Welsh into bridges shows that they are summable. The winding of a self-avoiding walk is
+    computed with a discrete form of Hopf's Umlaufsatz proved here. Earlier Lean proofs of the theorem
+    exist with other definitions, none registered with Palomar; they are listed under
+    related_formalizations.
+  authors:
+    - "Brett Kuprel"
+  responsible_maintainers:
+    - "Brett Kuprel"
+  license: "Apache-2.0"
+
+sources:
+  - title: "The connective constant of the honeycomb lattice equals sqrt(2 + sqrt 2)"
+    authors:
+      - "Hugo Duminil-Copin"
+      - "Stanislav Smirnov"
+    id: "arXiv:1007.0575"
+    type: "paper"
+    location: "Theorem 1, Lemma 1 and Section 3; Ann. of Math. 175 (2012), 1653-1665"
+    relationship: "formalizes"
+    author_endorsement: "not-contacted"
+    note: >-
+      The arXiv source of June 2011 was read. The Lean proof follows its argument without translating it
+      line by line: the relation around a vertex (Lemma 1, HexWind/Vertex.lean), the identity
+      1 = c_alpha A + B + c_epsilon E on a trapezoid (the lemma of Section 3, HexWind/Boundary.lean), the
+      recursion between strips (HexWind/StripCut.lean), the divergence at x_c (HexWind/Strip.lean) and
+      the bound below x_c through bridges (HexWind/HWBridge.lean, HexWind/HWLink.lean). The paper prints
+      the recursion as A_(T+1) - A_T <= x_c B_(T+1)^2; as it says, the two bridges together are one step
+      longer than the walk, which gives the factor 1/x_c, and the Lean proof proves
+      A_(T+1) - A_T <= B_(T+1)^2 / x_c. Either constant works in the argument. The trapezoid has the shape
+      of the paper's domain turned a quarter turn counterclockwise, so walks that leave through its top,
+      bottom and slanted sides have the paper's windings; unlike the paper's domain it is not symmetric
+      about the starting mid-edge, and the proof takes real parts instead of using that symmetry. Lengths
+      are counted in vertices, as in the paper.
+  - title: "Further results on the rate of convergence to the connective constant of the hypercubical lattice"
+    authors:
+      - "J. M. Hammersley"
+      - "D. J. A. Welsh"
+    id: "doi:10.1093/qmath/13.1.108"
+    type: "paper"
+    location: "Quart. J. Math. Oxford Ser. (2) 13 (1962), 108-110"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: >-
+      Introduced the decomposition of a self-avoiding walk into bridges, which the proof uses as one step
+      (HexWind/HWBridge.lean); the recorded result is not from this paper. The paper was not read; the
+      argument follows the account in the paper of Duminil-Copin and Smirnov.
+  - title: "Exact critical point and critical exponents of O(n) models in two dimensions"
+    authors:
+      - "Bernard Nienhuis"
+    id: "doi:10.1103/PhysRevLett.49.1062"
+    type: "paper"
+    location: "Phys. Rev. Lett. 49 (1982), 1062-1065"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: >-
+      Predicted the value sqrt(2 + sqrt 2) by a non-rigorous Coulomb gas argument, as the paper of
+      Duminil-Copin and Smirnov and the formal-conjectures file state. It was not read and is not used.
+
+related_formalizations:
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/298946568015f92ad375c8c8ad30f3a176ca0483/FormalConjectures/Wikipedia/SelfAvoidingWalk.lean"
+    relationship: "builds-on"
+    note: >-
+      Challenge.lean copies the definitions hexagonalLattice, numSAWFrom and connectiveConstant and the
+      statement connectiveConstant_hexagonalLattice from this file, where the statement is marked solved
+      and left without a proof. Only the attribute category of that repository is left out.
+  - id: "https://github.com/vbeffara/SAW/tree/fac77d2dc9684a0a3256798267b5ede400b5ee36"
+    relationship: "independent"
+    note: >-
+      An earlier Lean formalization of the same paper, made with Aristotle (Harmonic), with its own
+      honeycomb graph on Int x Int x Bool and its own count of walks. Its README states that
+      connective_constant_eq and saw_count_root_tendsto (c_n^(1/n) tends to sqrt(2 + sqrt 2)) depend on no
+      sorry and only on the standard axioms. The repository still contains a few sorry outside comments,
+      which the README says these theorems do not use. It was not built here, so this was not checked, and
+      nothing is taken from it.
+  - id: "https://github.com/facebookresearch/atlas-lean/blob/59c15124e53acaaffcf98f9888fad4b827fa182e/library/MathlibExt/Combinatorics/HoneycombConnectiveConstant.lean"
+    relationship: "independent"
+    note: >-
+      Another earlier Lean proof of the same theorem, added in December 2026, for the statement
+      honeycomb_connective_constant of leanprover/lean-eval: a bipartite graph on Int x Int x Bool, with
+      walks counted as words of steps. Its import closure is Mathlib and twelve files: the nine in the
+      folder HoneycombSAW beside this file, and HoneycombLattice, HoneycombBridge and HoneycombWalkCount.
+      These files were searched for sorry and axiom declarations and none were found. They were not built
+      here and nothing is taken from them.
+  - id: "https://github.com/facebookresearch/atlas-lean/blob/bb5adea35915b2b321b560abdcdc0749c34c828a/Atlas/StatisticalMechanics/Code/Universality/HexCorrectedUniversalityComplete.lean"
+    relationship: "independent"
+    note: >-
+      An older, separate Lean proof in the same repository,
+      StatMech.Universality.hexStandard_connective_constant_tendsto, with walks encoded as sequences of
+      turns in the complex plane. It was in the repository from August to December 2026. A search of its
+      import closure found no sorry or axiom declaration. It was not built here and nothing is taken from it.
+  - id: "https://github.com/leanprover/lean-eval-submissions/tree/81f5ddd8d06258c4f103b826bf1c97b3c5c6b7ab/results"
+    relationship: "independent"
+    note: >-
+      Records five accepted solutions of the lean-eval problem honeycomb_connective_constant, from
+      August 5 to September 5, 2026, declared as made with Claude Opus 5, Aristotle, GPT 5.6, Axiom Prover
+      and Tau. Their sources are private or no longer online. None was seen or used here.
+  - id: "https://github.com/openai/math/tree/25d68c071b4859f800ddbe07a3d51f37830104d2/lean"
+    relationship: "independent"
+    note: >-
+      A large general library whose honeycomb modules treat critical self-avoiding walks at the weight
+      1/sqrt(2 + sqrt 2): bridges, strips and free energy. lean/OAI/Probability/Honeycomb/FreeEnergy.lean
+      proves that the free energy exists. It also proves freeEnergy o e 0 = 0, which is equivalent to the
+      connective constant being sqrt(2 + sqrt 2), but only under two hypotheses on masses
+      (freeEnergy_zero_eq_of_mass_powers); a search of the repository found no proof of them. It was not
+      built here and nothing is taken from it.
+
+classification:
+  arxiv:
+    - "math.PR"
+    - "math.CO"
+    - "math-ph"
+  msc2020:
+    - "82B41"
+    - "05A16"
+    - "60K35"
+
+status:
+  scope: >-
+    One theorem is compared: SelfAvoidingWalk.connectiveConstant_hexagonalLattice, connectiveConstant
+    hexagonalLattice (0, 0) = Real.sqrt (2 + Real.sqrt 2), with the definitions of the formal-conjectures
+    file. connectiveConstant is defined with limUnder, which by itself says nothing when the limit does not
+    exist; the proof shows that c_n^(1/n) converges, by Fekete's lemma (Submultiplicative.tendsto_lim in
+    Mathlib) applied to c_(m+n) <= c_m c_n, and computes the limit. Only the base vertex (0, 0) is
+    treated. Nothing is proved about critical exponents or scaling limits.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+    - "propext"
+    - "Classical.choice"
+    - "Quot.sound"
+  main_results:
+    - declaration: "SelfAvoidingWalk.connectiveConstant_hexagonalLattice"
+      file: "HexWind/Main.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "honeycomb-saw/comparator.json"
+  gaps: >-
+    No human has read the Lean code. The sorry in Challenge.lean marks the statement to be proved; the
+    count of zero is for the proof.
+
+automation:
+  methods:
+    - method: "agent"
+      models:
+        - "Claude (Anthropic), claude-opus-5-5"
+        - "Claude (Anthropic), claude-opus-5-6"
+      framework: "Claude Code"
+      tool_setup: >-
+        Brett Kuprel directed the project and is the human author and maintainer. Claude chose the problem
+        from the formal-conjectures list, checked the identities of the proof numerically on small domains,
+        planned the proof and wrote the statements of the intermediate lemmas. Agents working in parallel on
+        separate files then proved them, and Claude wrote this metadata, in December 2026.
+  spend_usd: "not available"
+  notes: "All Lean code and the formal statements that are not copied are AI-written."
+
+fidelity:
+  divergences: >-
+    None in the definitions and the statement copied from formal-conjectures; only the attribute
+    category of that repository is left out. The paper works on the honeycomb lattice drawn in the plane
+    and defines the connective constant as the limit of c_n^(1/n); the formal statement uses the
+    brick-wall graph on Z^2, which is isomorphic to it, and limUnder, which equals the limit because the
+    limit exists.
+
+review:
+  status: "self-assessed"
+  reviewers: []
+  notes: >-
+    Checks by AI only: a build of every file with warnings as errors, axiom checks, a kernel replay of
+    every module with con-ron, a comparison of the elaborated statement and definitions of Challenge.lean
+    and Solution.lean, and a comparison of the copied definitions and statement with the
+    formal-conjectures file. The vertex relation and the boundary identity were also checked numerically
+    before the Lean proof was written. No human review is claimed.
+
+alignment:
+  namespace: "SelfAvoidingWalk"
+  statements:
+    - source: >-
+        For the hexagonal lattice, the connective constant equals sqrt(2 + sqrt 2) (Duminil-Copin and
+        Smirnov 2012, Theorem 1).
+      lean: "SelfAvoidingWalk.connectiveConstant_hexagonalLattice"
+      module: "Solution"
+      status: "proved"
